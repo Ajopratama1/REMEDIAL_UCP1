@@ -1,0 +1,83 @@
+<div class="header-actions">
+    <h2>Daftar menu</h2>
+    <a href="/menu/create" class="btn btn-primary"> Tambah menu</a>
+</div>
+
+<% if (menu.length > 0) { %>
+    <div class="table-responsive">
+        <table class="menu-table">
+            <thead>
+                <tr>
+                    <th width="5%">No</th>
+                    <th width="30%">Nama Menu</th>
+                    <th width="25%">Deskripsi</th>
+                    <th width="15%">Harga</th>
+                    <th width="15%">Stok</th>
+                    <th width="10%">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% menu.forEach((m, index) => { %>
+                <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= m.nama %></td>
+                    <td><%= m.deskripsi %></td>
+                    <td><%= m.harga || '-' %></td>
+                    <td><%= m.stok || '-' %></td>
+                    <td class="actions">
+                        <a href="/menu/<%= m.id %>/edit" class="btn btn-warning">Edit</a>
+                        <form action="/menu/<%= m.id %>/delete" method="POST" onsubmit="return confirm('Yakin hapus menu ini?')">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+<% } else { %>
+    <div class="empty-state">
+        <p>Belum ada data menu?</p>
+    </div>
+<% } %>
+
+<style>
+    .header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+    .table-responsive {
+        overflow-x: auto;
+    }
+    .book-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-size: 0.95rem;
+    }
+    .book-table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+        padding: 12px 15px;
+        text-align: left;
+    }
+    .book-table td {
+        padding: 10px 15px;
+        border-bottom: 1px solid #eee;
+    }
+    .book-table tr:hover {
+        background-color: #f8f9fa;
+    }
+    .actions {
+        display: flex;
+        gap: 5px;
+    }
+    .empty-state {
+        text-align: center;
+        padding: 40px 0;
+        color: #7f8c8d;
+        font-size: 1.1rem;
+    }
+</style>

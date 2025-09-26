@@ -1,0 +1,68 @@
+<h2>Tambah Menu</h2>
+
+<form class="book-form" method="POST" action="/menu">
+    <div class="form-group">
+        <label for="nama">Nama Menu</label>
+        <input type="text" id="nama" name="nama" required placeholder="Masukkan nama menu">
+    </div>
+    
+    <div class="form-group">
+        <label for="deskripsi">Deskripsi</label>
+        <input type="text" id="deskripsi" name="deskripsi" required placeholder="Deskripsi menu">
+    </div>
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label for="harga">Harga</label>
+            <input type="number" id="harga" name="harga" placeholder="Harga menu">
+        </div>
+        
+        <div class="form-group">
+            <label for="stok">Stok</label>
+            <input type="number" id="stok" name="stok" placeholder="Stok menu">
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Simpan</button>
+        <a href="/buku" class="btn btn-secondary">Batal</a>
+    </div>
+</form>
+
+<style>
+    .book-form {
+        max-width: 600px;
+        margin-top: 20px;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-row {
+        display: flex;
+        gap: 15px;
+    }
+    .form-row .form-group {
+        flex: 1;
+    }
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #2c3e50;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    input:focus {
+        border-color: #3498db;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(52,152,219,0.2);
+    }
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+    }
+</style>
